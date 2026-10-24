@@ -22,15 +22,13 @@ def find_first(updated, target):
     return -1
 
 
-first_index = find_first(updated, target)
-target_count = updated.count(target)
-
-
 def summarize(updated):
     return min(updated), max(updated), sum(updated)
 
 
 replace_value(updated, index, new_value)
+first_index = find_first(updated, target)
+target_count = updated.count(target)
 mini, maxi, total = summarize(updated)
 sorted_updated = sorted(updated)
 
@@ -40,5 +38,10 @@ print(f"Sorted: {sorted_updated}")
 print(f"Minimum number of calls: {mini}")
 print(f"Maximum number of calls: {maxi}")
 print(f"Total number of calls: {total}")
-print(f"First matching index: {first_index}")
+
+if first_index == -1:
+    print("Target not found")
+else:
+    print(f"First matching index: {first_index}")
+
 print(f"Matching values: {target_count}")
