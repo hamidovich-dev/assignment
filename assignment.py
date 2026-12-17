@@ -3,7 +3,7 @@ from math import ceil
 
 
 def parse_line(line):
-    cleaned = line.rstrip("\r\n")
+    cleaned = line.strip()
     parts = cleaned.split(",")
     if len(parts) != 2:
         raise ValueError("expected 2 values")
